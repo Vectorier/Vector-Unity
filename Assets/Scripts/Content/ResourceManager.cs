@@ -219,6 +219,7 @@ public static class ResourceManager
         }
         Texture2D texture2D = new Texture2D(1, 1, TextureFormat.ARGB32, false);
         texture2D.LoadImage(array);
+        texture2D.wrapMode = TextureWrapMode.Clamp;
         textureCache.Add(path, texture2D);
         return texture2D;
     }

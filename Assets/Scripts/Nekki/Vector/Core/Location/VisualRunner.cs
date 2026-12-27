@@ -46,6 +46,7 @@ namespace Nekki.Vector.Core.Location
         private Vector3f _CurrentScale = new Vector3f();
 
         private SpriteRenderer _SpriteRender;
+        private static Material _LevelImageMaterial;
 
         public const int None = 0;
 
@@ -121,8 +122,7 @@ namespace Nekki.Vector.Core.Location
                 MakeAnimationAndRun();
                 return;
             }
-            _SpriteRender = UnityObject.AddComponent<SpriteRenderer>();
-            _SpriteRender.flipY = true;
+            CreateImageRenderer();
             string path = VectorPaths.Textures + "/" + _Name;
 
             CoroutineRunner.Instance.Run(ResourcesLoader.LoadSpriteAsync(path, sprite =>
@@ -166,10 +166,19 @@ namespace Nekki.Vector.Core.Location
             
         }
 
-        protected void MakeAnimationAndRun()
+        private void CreateImageRenderer()
         {
             _SpriteRender = UnityObject.AddComponent<SpriteRenderer>();
             _SpriteRender.flipY = true;
+            if (_LevelImageMaterial == null)
+                _LevelImageMaterial = Resources.Load<Material>("Shaders/LevelImage");
+            if (_LevelImageMaterial != null)
+                _SpriteRender.sharedMaterial = _LevelImageMaterial;
+        }
+
+        protected void MakeAnimationAndRun()
+        {
+            CreateImageRenderer();
             var Animator = UnityObject.AddComponent<AnimationSprite>();
             var path = VectorPaths.AnimatedTextures + "/" + _Name;
             Animator.Init(path, _SpriteRender);

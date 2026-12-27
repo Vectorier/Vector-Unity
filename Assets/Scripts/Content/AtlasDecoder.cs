@@ -132,6 +132,7 @@ public static class AtlasDecoder
                     kv.Value
                 );
 
+            tex.wrapMode = TextureWrapMode.Clamp;
             Sprite sprite = Sprite.Create(
                 tex,
                 new Rect(
